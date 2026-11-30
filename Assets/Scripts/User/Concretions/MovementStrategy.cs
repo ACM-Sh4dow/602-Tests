@@ -18,8 +18,8 @@ public class MovementStrategy : MonoBehaviour, TestMovementStrategy
     private const float MaxSlopeAngle = 45.001f;
     
     private bool jumping = false;
-    private float jumpSpeed = 0.2f;
-    private float jumpTime = .25f;
+    private const float JumpSpeed = 0.2f;
+    private const float JumpTime = .25f;
     private float jumpStartTime = 0f;
     
     private void Awake()
@@ -55,6 +55,7 @@ public class MovementStrategy : MonoBehaviour, TestMovementStrategy
     private void FixedUpdate()
     {
         Vector3 moveDirection = Quaternion.Euler(0, transform.eulerAngles.y, 0) * walkInput;
+        
         Vector3 walkVelocity = CollideAndSlide(
             playerCollider,
             collisionLayers,
@@ -83,7 +84,7 @@ public class MovementStrategy : MonoBehaviour, TestMovementStrategy
             {
                 jumpStartTime = Time.time;
             }
-            else if (jumpStartTime + jumpTime < Time.time)
+            else if (jumpStartTime + JumpTime < Time.time)
             {
                 jumpStartTime = 0f;
                 jumping = false;
@@ -93,7 +94,7 @@ public class MovementStrategy : MonoBehaviour, TestMovementStrategy
                 jumpVelocity = CollideAndSlide(
                     playerCollider,
                     collisionLayers,
-                    Vector3.up * jumpSpeed,
+                    Vector3.up * JumpSpeed,
                     transform.position,
                     Vector3.up,
                     0);
@@ -122,8 +123,6 @@ public class MovementStrategy : MonoBehaviour, TestMovementStrategy
             return Vector3.zero;
         }
         #endregion
-        #region Logic
-
         #region GetColliderInfo
 
         var capsuleRadius = collider.radius;
@@ -131,6 +130,7 @@ public class MovementStrategy : MonoBehaviour, TestMovementStrategy
         var capsulePointFromCenter = (capsuleHeight / 2) - capsuleRadius;
 
         #endregion
+        #region Logic
         
         #region CreateCapsuleCastParameters
         RaycastHit hit;
@@ -149,7 +149,9 @@ public class MovementStrategy : MonoBehaviour, TestMovementStrategy
                 collisionLayers,
                 QueryTriggerInteraction.Ignore))
         {
+            
             Vector3 snapToSurface = velocity.normalized * Mathf.Max(0, hit.distance - FloatingPointErrorCheck);
+
             Vector3 remainder = velocity - snapToSurface;
             float angle = Vector3.Angle(Vector3.up, hit.normal);
             
