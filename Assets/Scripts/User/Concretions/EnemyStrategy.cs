@@ -20,6 +20,9 @@ public class EnemyStrategy : MonoBehaviour, TestEnemyStrategy
     private List<Vector3> storedWaypoints = new List<Vector3>();
     private GameObject target;
     private int currentIndex = 0;
+    private float patrolStallTime = 1f;
+    private float patrolEndTime;
+    private const float FloatingPointThreshold = 0.01f;
 
     private void Awake()
     {
@@ -47,7 +50,6 @@ public class EnemyStrategy : MonoBehaviour, TestEnemyStrategy
     public void Patrol(List<Vector3> patrolPoints)
     {
         currentState = EnemyState.Patrolling;
-        currentIndex = 0;
         target = null;
 
         waypoints.Clear();
@@ -65,7 +67,6 @@ public class EnemyStrategy : MonoBehaviour, TestEnemyStrategy
     public void Chase(GameObject chaseTarget)
     {
         currentState = EnemyState.Chasing;
-        currentIndex = 0;
 
         storedWaypoints.Clear();
         storedWaypoints.AddRange(waypoints);
@@ -86,29 +87,10 @@ public class EnemyStrategy : MonoBehaviour, TestEnemyStrategy
                 }
             }
         }
-        else
+        
+        if (Vector3.Distance(transform.position, agent.destination) <= FloatingPointThreshold)
         {
-            var nearbyObjects = Physics.OverlapSphere(transform.position, 3f);
-            foreach (var nearbyObject in nearbyObjects)
-            {
-                if (nearbyObject.CompareTag("Player"))
-                {
-                    break;
-                }
-            }
-
-            if (storedWaypoints.Count == 0)
-            {
-                Station(transform.position);
-            }
-            else if (storedWaypoints.Count == 1)
-            {
-                Station(storedWaypoints[0]);
-            }
-            else
-            {
-                Patrol(storedWaypoints);
-            }
+            transform.position = agent.destination;
         }
         
         switch (currentState)
@@ -119,10 +101,6 @@ public class EnemyStrategy : MonoBehaviour, TestEnemyStrategy
                 {
                     agent.SetDestination(waypoints[0]);
                 }
-                if (waypoints[0] == transform.position)
-                {
-                    waypoints.RemoveAt(0);
-                }
                 break;
             case EnemyState.Patrolling:
                 if (waypoints.Count == 0) break;
@@ -130,14 +108,45 @@ public class EnemyStrategy : MonoBehaviour, TestEnemyStrategy
                 {
                     agent.SetDestination(waypoints[currentIndex % waypoints.Count]);
                 }
-
-                if (transform.position == waypoints[currentIndex % waypoints.Count])
+                if (Vector3.Distance(transform.position, waypoints[currentIndex % waypoints.Count]) <= FloatingPointThreshold)
                 {
+                    if (patrolEndTime == 0)
+                    {
+                        patrolEndTime = Time.time;
+                        break;
+                    }
+                    if (Time.time <= patrolEndTime + patrolStallTime)
+                    {
+                        break;
+                    }
+                    
+                    patrolEndTime = 0;
                     currentIndex++;
                 }
                 break;
             case EnemyState.Chasing:
-                agent.SetDestination(target.transform.position);
+                var nearbyObjects = Physics.OverlapSphere(transform.position, 3f);
+                foreach (var nearbyObject in nearbyObjects)
+                {
+                    if (nearbyObject.CompareTag("Player"))
+                    {
+                        agent.SetDestination(target.transform.position);
+                        return;
+                    }
+                }
+
+                if (storedWaypoints.Count == 0)
+                {
+                    Station(transform.position);
+                }
+                else if (storedWaypoints.Count == 1)
+                {
+                    Station(storedWaypoints[0]);
+                }
+                else
+                {
+                    Patrol(storedWaypoints);
+                }
                 break;
         }
     }

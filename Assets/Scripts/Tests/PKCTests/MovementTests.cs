@@ -225,6 +225,21 @@ public class MovementTests : InputTestFixture
         Assert.LessOrEqual(currentPosition.x, -2.7, "Player should not move up slopes of greater than 45 degrees");
     }
     
+    [Test(ExpectedResult = (IEnumerator)null)]
+    public IEnumerator CantMoveWithoutInput()
+    {
+        yield return LoadLevel();
+        
+        var player = GameObject.FindGameObjectWithTag("Player");
+        var initialPosition = player.transform.position;
+        
+        yield return new WaitForSeconds(1f);
+
+        var currentPosition = player.transform.position;
+        
+        Assert.AreEqual(initialPosition, currentPosition, "Player should not move without input");
+    }
+    
     [TearDown]
     public override void TearDown()
     {
