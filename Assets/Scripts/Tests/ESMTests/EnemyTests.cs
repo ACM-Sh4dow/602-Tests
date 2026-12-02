@@ -69,7 +69,7 @@ public class EnemyTests
         var chasePosition = new Vector3(-3f, 1.5f, 1.9f);
         var removedPosition = new Vector3(0f, 50f, 0);
         
-        enemy.GetComponent<TestEnemyStrategy>().Station(stationPosition);
+        enemy.GetComponent<IEnemyStrategy>().Station(stationPosition);
         
         enemy.transform.position = stationPosition;
         player.transform.position = chasePosition;
@@ -103,7 +103,7 @@ public class EnemyTests
         var chasePosition = new Vector3(-1.5f, 1.5f, 1.9f);
         var removedPosition = new Vector3(0f, 50f, 0);
         
-        enemy.GetComponent<TestEnemyStrategy>().Patrol(new List<Vector3>() { position1, position2 });
+        enemy.GetComponent<IEnemyStrategy>().Patrol(new List<Vector3>() { position1, position2 });
         
         player.transform.position = chasePosition;
 
@@ -128,7 +128,7 @@ public class EnemyTests
         yield return LoadLevel();
         
         var enemy = GameObject.FindGameObjectWithTag("Enemy");
-        var enemyScript = enemy.GetComponent<TestEnemyStrategy>();
+        var enemyScript = enemy.GetComponent<IEnemyStrategy>();
         
         var position1 = new Vector3(0, 1.5f, 3.75f);
         var position2 = new Vector3(3.75f, 1.5f, 3.75f);
@@ -174,7 +174,7 @@ public class EnemyTests
         yield return LoadLevel();
         
         var enemy = GameObject.FindGameObjectWithTag("Enemy");
-        var enemyScript = enemy.GetComponent<TestEnemyStrategy>();
+        var enemyScript = enemy.GetComponent<IEnemyStrategy>();
         
         var position1 = new Vector3(0, 1.5f, 0);
         var position2 = new Vector3(-2.5f, 1.5f, 0);
@@ -211,7 +211,7 @@ public class EnemyTests
         yield return LoadLevel();
         
         var enemy = GameObject.FindGameObjectWithTag("Enemy");
-        var enemyScript = enemy.GetComponent<TestEnemyStrategy>();
+        var enemyScript = enemy.GetComponent<IEnemyStrategy>();
         
         var stationPosition = new Vector3(3.75f, 1.5f, 0);
         
@@ -249,7 +249,7 @@ public class EnemyTests
         yield return LoadLevel();
         
         var enemy = GameObject.FindGameObjectWithTag("Enemy");
-        var enemyScript = enemy.GetComponent<TestEnemyStrategy>();
+        var enemyScript = enemy.GetComponent<IEnemyStrategy>();
         
         var stationPosition = new Vector3(-2.5f, 1.5f, 0);
         
@@ -273,7 +273,7 @@ public class EnemyTests
         yield return LoadLevel();
         
         var enemy = GameObject.FindGameObjectWithTag("Enemy");
-        var enemyScript = enemy.GetComponent<TestEnemyStrategy>();
+        var enemyScript = enemy.GetComponent<IEnemyStrategy>();
         
         var initialPosition = enemy.transform.position;
         enemyScript.Station(initialPosition);

@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class InventoryStrategy : MonoBehaviour, TestInventoryStrategy
+public class InventoryStrategy : MonoBehaviour, IInventoryStrategy
 {
     private const int InventorySize = 8;
     private const uint MaxStackSize = 64;

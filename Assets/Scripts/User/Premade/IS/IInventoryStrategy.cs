@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public interface TestInventoryStrategy
+public interface IInventoryStrategy
 {
     public (uint itemID, uint remainder) Store(uint slot, uint itemID, uint quantity);
     public (uint itemID, uint quantity) Retrieve(uint slot, uint quantity);

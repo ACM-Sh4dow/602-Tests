@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class MovementStrategy : MonoBehaviour, TestMovementStrategy
+public class MovementStrategy : MonoBehaviour, IMovementStrategy
 {
     private float movementSpeed = .1f;
     private float fallSpeed = .1f;

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
 
-public class EnemyStrategy : MonoBehaviour, TestEnemyStrategy
+public class EnemyStrategy : MonoBehaviour, IEnemyStrategy
 {
     private enum EnemyState
     {

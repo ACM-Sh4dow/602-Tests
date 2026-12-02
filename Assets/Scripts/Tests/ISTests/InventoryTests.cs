@@ -17,7 +17,7 @@ public class InventoryTests
     public IEnumerator CanLeaveCorrectValueWhenDiscarding()
     {
         yield return LoadLevel();
-        var inventory = GameObject.FindGameObjectWithTag("Player").GetComponent<TestInventoryStrategy>();
+        var inventory = GameObject.FindGameObjectWithTag("Player").GetComponent<IInventoryStrategy>();
         
         inventory.Store(1, 1, 41);
         inventory.Discard(1, 32);
@@ -30,7 +30,7 @@ public class InventoryTests
     public IEnumerator CanLeaveCorrectValueWhenDiscardingToNothing()
     {
         yield return LoadLevel();
-        var inventory = GameObject.FindGameObjectWithTag("Player").GetComponent<TestInventoryStrategy>();
+        var inventory = GameObject.FindGameObjectWithTag("Player").GetComponent<IInventoryStrategy>();
         
         inventory.Store(2, 2, 32);
         var value = inventory.Retrieve(2, 41);
@@ -43,7 +43,7 @@ public class InventoryTests
     public IEnumerator CanReceiveCorrectReturnValueFromRetrieving()
     {
         yield return LoadLevel();
-        var inventory = GameObject.FindGameObjectWithTag("Player").GetComponent<TestInventoryStrategy>();
+        var inventory = GameObject.FindGameObjectWithTag("Player").GetComponent<IInventoryStrategy>();
         
         inventory.Store(1, 1, 41);
         var value = inventory.Retrieve(1, 32);
@@ -59,7 +59,7 @@ public class InventoryTests
     public IEnumerator CanReceiveCorrectReturnValueFromRetrievingFromEmpty()
     {
         yield return LoadLevel();
-        var inventory = GameObject.FindGameObjectWithTag("Player").GetComponent<TestInventoryStrategy>();
+        var inventory = GameObject.FindGameObjectWithTag("Player").GetComponent<IInventoryStrategy>();
         
         var value = inventory.Retrieve(0, 1);
         
@@ -71,7 +71,7 @@ public class InventoryTests
     public IEnumerator CanReceiveCorrectReturnValueFromRetrievingNoAmount()
     {
         yield return LoadLevel();
-        var inventory = GameObject.FindGameObjectWithTag("Player").GetComponent<TestInventoryStrategy>();
+        var inventory = GameObject.FindGameObjectWithTag("Player").GetComponent<IInventoryStrategy>();
         
         inventory.Store(0, 1, 1);
         var value = inventory.Retrieve(0, 0);
@@ -84,7 +84,7 @@ public class InventoryTests
     public IEnumerator CanReceiveCorrectReturnValueFromRetrievingWhichEmpties()
     {
         yield return LoadLevel();
-        var inventory = GameObject.FindGameObjectWithTag("Player").GetComponent<TestInventoryStrategy>();
+        var inventory = GameObject.FindGameObjectWithTag("Player").GetComponent<IInventoryStrategy>();
         
         inventory.Store(2, 2, 32);
         var value = inventory.Retrieve(2, 41);
@@ -100,7 +100,7 @@ public class InventoryTests
     public IEnumerator CanReceiveCorrectReturnValueFromStore()
     {
         yield return LoadLevel();
-        var inventory = GameObject.FindGameObjectWithTag("Player").GetComponent<TestInventoryStrategy>();
+        var inventory = GameObject.FindGameObjectWithTag("Player").GetComponent<IInventoryStrategy>();
         
         var value = inventory.Store(0, 1, 1);
         
@@ -118,7 +118,7 @@ public class InventoryTests
     {
         yield return LoadLevel();
 
-        var inventory = GameObject.FindGameObjectWithTag("Player").GetComponent<TestInventoryStrategy>();
+        var inventory = GameObject.FindGameObjectWithTag("Player").GetComponent<IInventoryStrategy>();
         
         inventory.Store(0, 1, 1);
         inventory.Store(0, 1, 1);
@@ -132,7 +132,7 @@ public class InventoryTests
     {
         yield return LoadLevel();
 
-        var inventory = GameObject.FindGameObjectWithTag("Player").GetComponent<TestInventoryStrategy>();
+        var inventory = GameObject.FindGameObjectWithTag("Player").GetComponent<IInventoryStrategy>();
 
         inventory.Store(0, 1, 1);
         
@@ -145,7 +145,7 @@ public class InventoryTests
     {
         yield return LoadLevel();
 
-        var inventory = GameObject.FindGameObjectWithTag("Player").GetComponent<TestInventoryStrategy>();
+        var inventory = GameObject.FindGameObjectWithTag("Player").GetComponent<IInventoryStrategy>();
         
         inventory.Store(0, 1, 1);
         inventory.Store(1, 1, 2);
@@ -161,7 +161,7 @@ public class InventoryTests
     public IEnumerator CantDiscardNothing()
     {
         yield return LoadLevel();
-        var inventory = GameObject.FindGameObjectWithTag("Player").GetComponent<TestInventoryStrategy>();
+        var inventory = GameObject.FindGameObjectWithTag("Player").GetComponent<IInventoryStrategy>();
         
         inventory.Discard(0, 1);
         
@@ -178,7 +178,7 @@ public class InventoryTests
     public IEnumerator CantInteractWithInvalidSlots()
     {
         yield return LoadLevel();
-        var inventory = GameObject.FindGameObjectWithTag("Player").GetComponent<TestInventoryStrategy>();
+        var inventory = GameObject.FindGameObjectWithTag("Player").GetComponent<IInventoryStrategy>();
         
         Assert.That(() => inventory.View(8), Throws.Exception.TypeOf<InvalidOperationException>(), "Should throw an invalid operation exception when accessing nonexistent slots");
         Assert.That(() => inventory.Store(8, 1, 1), Throws.Exception.TypeOf<InvalidOperationException>(), "Should throw an invalid operation exception when accessing nonexistent slots");
@@ -190,7 +190,7 @@ public class InventoryTests
     public IEnumerator CantStoreDifferentItemsInTheSameSlot()
     {
         yield return LoadLevel();
-        var inventory = GameObject.FindGameObjectWithTag("Player").GetComponent<TestInventoryStrategy>();
+        var inventory = GameObject.FindGameObjectWithTag("Player").GetComponent<IInventoryStrategy>();
         
         inventory.Store(0, 1, 1);
         var value = inventory.Store(0, 2, 2);
@@ -206,7 +206,7 @@ public class InventoryTests
     public IEnumerator CantStoreNothing()
     {
         yield return LoadLevel();
-        var inventory = GameObject.FindGameObjectWithTag("Player").GetComponent<TestInventoryStrategy>();
+        var inventory = GameObject.FindGameObjectWithTag("Player").GetComponent<IInventoryStrategy>();
         
         Assert.That(() => inventory.Store(0, 0, 1), Throws.Exception.TypeOf<InvalidOperationException>(),  "Should throw an invalid operation exception when storing itemID 0");
         Assert.That(() => inventory.Store(1, 1, 0), Throws.Exception.TypeOf<InvalidOperationException>(),  "Should throw an invalid operation exception when storing a quantity of 0");
@@ -218,7 +218,7 @@ public class InventoryTests
     {
         yield return LoadLevel();
 
-        var inventory = GameObject.FindGameObjectWithTag("Player").GetComponent<TestInventoryStrategy>();
+        var inventory = GameObject.FindGameObjectWithTag("Player").GetComponent<IInventoryStrategy>();
 
         Assert.That(inventory.View(0), Is.EqualTo(default((uint, uint))), "Inventory should start with slot 0 empty");
         Assert.That(inventory.View(1), Is.EqualTo(default((uint, uint))), "Inventory should start with slot 1 empty");
