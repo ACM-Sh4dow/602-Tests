@@ -7,7 +7,7 @@
         "Unity.InputSystem",
         "Unity.InputSystem.IntegrationTests",
         "Unity.InputSystem.TestFramework",
-        "UserAssembly"
+        "PKC"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

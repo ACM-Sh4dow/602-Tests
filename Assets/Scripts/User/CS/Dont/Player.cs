@@ -4,11 +4,11 @@ public class Player : Health
 {
     private const string TargetTag = "Enemy";
     
-    [SerializeField] public float meleeRange;
-    [SerializeField] public float rangedRange;
+    public float meleeRange = 5;
+    public float rangedRange = 10;
     
-    [SerializeField] public uint meleeDamage;
-    [SerializeField] public uint rangedDamage;
+    public uint meleeDamage = 50;
+    public uint rangedDamage = 25;
     
     private ICombatStrategy combatStrategy;
 
@@ -19,6 +19,7 @@ public class Player : Health
 
     private void Update()
     {
+        if (combatStrategy == null) return;
         if (GetHealth() <= 0) return;
         
         var meleeTarget = combatStrategy.DetermineTarget(meleeRange, TargetTag, false);

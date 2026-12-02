@@ -3,9 +3,9 @@ using UnityEngine;
 
 public class HealthPack : MonoBehaviour
 {
-    [SerializeField] public uint healValue;
+    public uint healValue = 50;
     
-    private void OnTriggerEnter(Collider other)
+    private void OnTriggerStay(Collider other)
     {
         var health = other.GetComponent<IHealth>();
         

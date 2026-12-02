@@ -4,7 +4,7 @@ using UnityEngine;
 public class CombatStrategy : MonoBehaviour, ICombatStrategy
 {
     private float attackCooldown = 5f;
-    private float lastAttackTime;
+    private float lastAttackTime = Mathf.NegativeInfinity;
     
     public Health DetermineTarget(float range, string objectTag, bool isDead)
     {
@@ -14,7 +14,7 @@ public class CombatStrategy : MonoBehaviour, ICombatStrategy
         {
             if (Physics.Raycast(
                     transform.position, 
-                    potentialTarget.transform.position - transform.position,
+                    (potentialTarget.transform.position - transform.position).normalized,
                     out RaycastHit hit, 
                     range))
             {
@@ -22,6 +22,7 @@ public class CombatStrategy : MonoBehaviour, ICombatStrategy
             }
             
             if (!potentialTarget.CompareTag(objectTag)) continue;
+            
             if (potentialTarget.TryGetComponent<Health>(out Health target))
             {
                 if ((target.GetHealth() == 0) != isDead) continue;
@@ -49,8 +50,11 @@ public class CombatStrategy : MonoBehaviour, ICombatStrategy
     {
         if (Time.time - lastAttackTime < attackCooldown) return false;
         
+        lastAttackTime = Time.time;
+        
         var startingHealth = target.GetHealth();
-        if (damageAmount >= startingHealth)
+        
+        if (damageAmount > startingHealth)
         {
             damageAmount = startingHealth;
         }

@@ -8,7 +8,7 @@ public class Necromancer : Health
     [SerializeField] private uint onReviveHealth;
     
     [SerializeField] private float reviveCooldown;
-    private float lastReviveTime;
+    private float lastReviveTime = Mathf.NegativeInfinity;
     
     private ICombatStrategy combatStrategy;
 
