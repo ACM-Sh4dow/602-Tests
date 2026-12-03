@@ -5,9 +5,15 @@ using NUnit.Framework.Internal;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-public class EnemyTests
+public class ESMTests
 {
     private const float FloatingPointThreshold = 0.01f;
+    
+    [OneTimeSetUp]
+    public void OneTimeSetup()
+    {
+        ScriptLogger.CreateLog(new string[] { "Assets/Scripts/User/ESM/Change/EnemyStrategy.cs" });
+    }
     
     private IEnumerator LoadLevel()
     {

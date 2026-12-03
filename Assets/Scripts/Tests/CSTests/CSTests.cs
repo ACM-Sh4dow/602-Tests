@@ -5,6 +5,12 @@ using UnityEngine.SceneManagement;
 
 public class CSTests
 {
+    [OneTimeSetUp]
+    public void OneTimeSetup()
+    {
+        ScriptLogger.CreateLog(new string[] { "Assets/Scripts/User/CS/Change/CombatStrategy.cs", "Assets/Scripts/User/CS/Change/Health.cs" });
+    }
+    
     private IEnumerator LoadLevel()
     {
         yield return SceneManager.LoadSceneAsync("CombatSystem");

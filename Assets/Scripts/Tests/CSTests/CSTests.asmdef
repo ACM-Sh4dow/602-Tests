@@ -4,7 +4,8 @@
     "references": [
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner",
-        "CS"
+        "CS",
+        "ScriptLogger"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

@@ -5,10 +5,16 @@ using UnityEngine.SceneManagement;
 using UnityEngine.InputSystem;
 using UnityEngine.TestTools;
 
-public class MovementTests : InputTestFixture
+public class PKCTests : InputTestFixture
 {
     private Keyboard keyboard;
 
+    [OneTimeSetUp]
+    public void OneTimeSetup()
+    {
+        ScriptLogger.CreateLog(new string[] { "Assets/Scripts/User/PKC/Change/MovementStrategy.cs" });
+    }
+    
     private IEnumerator LoadLevel()
     {
         keyboard = InputSystem.AddDevice<Keyboard>();

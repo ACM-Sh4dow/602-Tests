@@ -5,8 +5,14 @@ using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-public class InventoryTests
+public class ISTests
 {
+    [OneTimeSetUp]
+    public void OneTimeSetup()
+    {
+        ScriptLogger.CreateLog(new string[] { "Assets/Scripts/User/IS/Change/InventoryStrategy.cs" });
+    }
+    
     private IEnumerator LoadLevel()
     {
         yield return SceneManager.LoadSceneAsync("InventorySystem");
